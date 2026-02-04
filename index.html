@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA AURORA - CALENDÁRIO AMBIENTAL 2026</title>
+    <style>
+        :root {
+            --emerald: #00ff9d;
+            --emerald-dark: #1b5e20;
+            --neon-glow: 0 0 15px rgba(0, 255, 157, 0.5);
+            --bg-dark: #000a05;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--emerald);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--emerald);
+            box-shadow: var(--neon-glow);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--emerald);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-mes {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--emerald);
+            color: var(--emerald);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-mes.active, .btn-mes:hover {
+            background: var(--emerald);
+            color: var(--bg-dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        .event-card {
+            background: rgba(0, 255, 157, 0.05);
+            border-left: 5px solid var(--emerald);
+            margin: 15px 0;
+            padding: 15px;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .event-card.active { display: block; }
+
+        .sector-title { font-size: 1.2em; font-weight: bold; margin-bottom: 5px; }
+        .date-info { color: #fff; margin-bottom: 5px; }
+        .badge {
+            background: var(--emerald-dark);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.8em;
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2 style="margin: 0;">CRONOGRAMA JOGUE LIMPO</h2>
+            <small>Secretaria Municipal de Meio Ambiente</small>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-mes active" onclick="switchMonth('jan', this)">Janeiro</button>
+            <button class="btn-mes" onclick="switchMonth('fev', this)">Fevereiro</button>
+        </div>
+
+        <div id="jan" class="month-content">
+            <div class="event-card active">
+                <div class="sector-title">📍 SETOR 01: Aerolândia e Santa Ana</div>
+                <div class="date-info">📅 Descarte: 05 e 06 de Janeiro</div>
+                <div class="date-info">🚛 Coleta: 07 a 10 de Janeiro</div>
+                <span class="badge">Ativo</span>
+            </div>
+            <div class="event-card active">
+                <div class="sector-title">📍 SETOR 02: Bairro União e Caixa</div>
+                <div class="date-info">📅 Descarte: 19 e 20 de Janeiro</div>
+                <div class="date-info">🚛 Coleta: 21 a 23 de Janeiro</div>
+                <span class="badge">Programado</span>
+            </div>
+        </div>
+
+        <div id="fev" class="month-content">
+            <div class="event-card">
+                <div class="sector-title">📍 SETOR 03: Centro e
